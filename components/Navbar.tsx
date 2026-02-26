@@ -1,23 +1,22 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
-import './Navbar.css'; // Importing a CSS file for styles
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 const Navbar = () => {
+    const pathname = usePathname();
+
     return (
-        <nav className="navbar">
+        <nav>
             <ul>
                 <li>
-                    <NavLink exact to="/" activeClassName="active">Home</NavLink>
+                    <Link href="/" className={pathname === '/' ? 'active' : ''}>Home</Link>
                 </li>
                 <li>
-                    <NavLink to="/about" activeClassName="active">About</NavLink>
+                    <Link href="/about" className={pathname === '/about' ? 'active' : ''}>About</Link>
                 </li>
                 <li>
-                    <NavLink to="/services" activeClassName="active">Services</NavLink>
+                    <Link href="/contact" className={pathname === '/contact' ? 'active' : ''}>Contact</Link>
                 </li>
-                <li>
-                    <NavLink to="/contact" activeClassName="active">Contact</NavLink>
-                </li>
+                {/* Add more links as needed */}
             </ul>
         </nav>
     );
