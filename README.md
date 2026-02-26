@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NL Josephine's Apartments
+
+A modern property rental website for **NL Josephine's Apartments** in Seguku, Entebbe Road, Uganda. Built with Next.js 15, Payload CMS 3, and Tailwind CSS 4.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| **Next.js 15** (App Router) | Frontend framework with server components |
+| **Payload CMS 3** | Headless CMS with auto-generated admin dashboard |
+| **SQLite** | Zero-config database |
+| **Tailwind CSS 4** | Utility-first styling |
+| **shadcn/ui** | UI component library |
+| **Lexical** | Rich text editor (Payload integration) |
+| **Sharp** | Image optimization |
+
+## Features
+
+- 🏠 **Apartment Listings** — Browse, filter, and view detailed apartment pages
+- 🍽️ **Restaurant Menu** — Organized by meal category with organic labels
+- 📸 **Photo Gallery** — Filterable by category with hover effects
+- 📝 **Blog** — Rich text articles with featured images
+- ⭐ **Testimonials** — Guest reviews with star ratings
+- 📱 **WhatsApp Integration** — Floating chat button for instant contact
+- 📊 **Inquiry Management** — Track booking requests with status workflow
+- 🎨 **Admin Dashboard** — Full CRUD for all content at `/admin`
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm, yarn, pnpm, or bun
+
+### 1. Clone & Install
+
+```bash
+git clone <your-repo-url>
+cd nl-josephine-apartments
+npm install
+```
+
+### 2. Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+PAYLOAD_SECRET=your-strong-random-secret-here
+DATABASE_URI=file:./payload.db
+```
+
+> ⚠️ `PAYLOAD_SECRET` is **required** — the app will not start without it. Generate a strong secret using `openssl rand -hex 32` or similar.
+
+### 3. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) for the website.  
+Open [http://localhost:3000/admin](http://localhost:3000/admin) for the admin dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Create Admin User
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+On first visit to `/admin`, Payload will prompt you to create your first admin user.
 
-## Learn More
+## Admin Dashboard
 
-To learn more about Next.js, take a look at the following resources:
+The admin panel at `/admin` provides full CRUD management for all site content:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Sidebar Groups
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Group | Collections |
+|---|---|
+| **Property** | Apartments, Amenities |
+| **Content** | Blog Posts, Gallery, Categories, Testimonials |
+| **Restaurant** | Menu Items |
+| **System** | Users, Media, Inquiries, Settings |
+| **Pages** | Home Page, Terms & Conditions |
 
-## Deploy on Vercel
+### Content Management
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Text**: Edit all text content via rich text editor or text fields
+- **Images**: Upload, crop, and auto-resize images (thumbnail, card, hero sizes)
+- **Videos**: Upload MP4/WebM videos via the Media library
+- **Documents**: Upload PDF brochures and menus
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Workflow
+
+- **Draft/Published**: Apartments, Posts, and Gallery items support status workflows
+- **Inquiry Tracking**: Guest inquiries flow through `New → In Progress → Completed`
+
+## Project Structure
+
+```
+├── app/
+│   ├── (payload)/          # Payload admin UI
+│   ├── apartments/         # Listings + detail pages
+│   ├── blog/               # Blog listing + detail pages
+│   ├── gallery/            # Photo gallery
+│   ├── restaurant/         # Restaurant menu
+│   ├── terms/              # Terms & conditions
+│   ├── api/                # API routes
+│   ├── layout.tsx          # Root layout
+│   ├── page.tsx            # Homepage
+│   └── not-found.tsx       # Custom 404
+├── collections/            # Payload collection configs
+├── globals/                # Payload global configs
+├── components/             # React components
+├── lib/                    # Utilities
+├── public/                 # Static assets
+└── payload.config.ts       # Payload CMS configuration
+```
+
+## Deployment
+
+### Vercel (Recommended)
+
+```bash
+npm run build
+```
+
+Deploy via [Vercel](https://vercel.com) with these environment variables:
+- `PAYLOAD_SECRET` — Your secret key
+- `DATABASE_URI` — Your database connection string
+
+### Other Platforms
+
+The app runs on any Node.js hosting platform that supports Next.js.
+
+## License
+
+Private — All rights reserved.
