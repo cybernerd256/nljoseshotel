@@ -1,22 +1,19 @@
+'use client';
+
 import { usePathname } from 'next/navigation';
-import Link from 'next/link';
 
 const Navbar = () => {
     const pathname = usePathname();
 
+    const isActive = (path) => pathname === path;
+
     return (
         <nav>
             <ul>
-                <li>
-                    <Link href="/" className={pathname === '/' ? 'active' : ''}>Home</Link>
-                </li>
-                <li>
-                    <Link href="/about" className={pathname === '/about' ? 'active' : ''}>About</Link>
-                </li>
-                <li>
-                    <Link href="/contact" className={pathname === '/contact' ? 'active' : ''}>Contact</Link>
-                </li>
-                {/* Add more links as needed */}
+                <li className={isActive('/') ? 'active' : ''}><a href="/">Home</a></li>
+                <li className={isActive('/about') ? 'active' : ''}><a href="/about">About</a></li>
+                <li className={isActive('/services') ? 'active' : ''}><a href="/services">Services</a></li>
+                <li className={isActive('/contact') ? 'active' : ''}><a href="/contact">Contact</a></li>
             </ul>
         </nav>
     );
